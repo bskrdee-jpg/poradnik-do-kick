@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poradnik do Kick - 29 PLN</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f9f9f9; }
+    .container { max-width: 500px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    h2 { color: #333; }
+    label { display: block; margin-top: 10px; }
+    input, select { width: 100%; padding: 8px; margin-top: 5px; }
+    button { margin-top: 15px; padding: 10px 15px; background: #4CAF50; color: white; border: none; cursor: pointer; border-radius: 5px; }
+    button:hover { background: #45a049; }
+    #instructions { margin-top: 20px; color: #555; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Kup Poradnik do Kick - 29 PLN</h2>
+    <form id="orderForm">
+      <label>Imię i nazwisko:</label>
+      <input type="text" name="name" required>
+
+      <label>Adres e-mail:</label>
+      <input type="email" name="email" required>
+
+      <label>Metoda płatności:</label>
+      <select name="paymentMethod" required>
+        <option value="hotpay">Płatność online (HotPay)</option>
+      </select>
+
+      <p>Kwota: 29 PLN</p>
+      <button type="button" onclick="showInstructions()">Zapłać</button>
+
+      <div id="instructions"></div>
+    </form>
+  </div>
+
+  <script>
+    function showInstructions() {
+      const name = document.querySelector('[name="name"]').value;
+      const email = document.querySelector('[name="email"]').value;
+      const method = document.querySelector('[name="paymentMethod"]').value;
+      const instructionsDiv = document.getElementById('instructions');
+
+      if (!name || !email) {
+        instructionsDiv.innerText = "Proszę wypełnić wszystkie pola.";
+        return;
+      }
+
+      if(method === 'hotpay') {
+        const payLink = "TUTAJ_WSTAW_LINK_HOTPAY";
+        instructionsDiv.innerHTML = `
+          <p>Kliknij poniższy przycisk, aby zapłacić:</p>
+          <a href="\${payLink}" target="_blank">
+            <button style="padding:10px 20px; background:#FF6600; color:white; border:none; border-radius:5px; cursor:pointer;">
+              Zapłać 29 PLN
+            </button>
+          </a>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
